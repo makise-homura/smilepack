@@ -6,7 +6,7 @@ import sys
 from pony import orm
 from pony.orm import db_session
 
-from flask_script import Manager
+from flask_script_ng import Manager
 from smilepack import application
 
 manager = Manager(application.create_app())

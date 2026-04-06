@@ -7,7 +7,9 @@ scrypt
 Flask-Login
 Flask-Limiter
 pymemcache
-Flask-Script
+Flask-Script-NG
 Flask-Webpack
-Flask-Babel
+Flask-Babel>=3.0.0
 Flask
+cachelib
+werkzeug>=2.2.3

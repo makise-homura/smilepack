@@ -6,7 +6,7 @@ from base64 import b64decode, b64encode
 
 import scrypt
 import jsonschema
-from werkzeug.security import safe_str_cmp
+from hmac import compare_digest
 
 from smilepack import schemas
 from smilepack.bl.utils import BaseBL
@@ -74,7 +74,7 @@ class UserBL(BaseBL):
         except:
             raise ValueError('Invalid hash format')
 
-        return safe_str_cmp(h, self._generate_password_hash(password, b64_salt, Nexp, r, p, keylen))
+        return compare_digest(str_to_bytes(h), str_to_bytes(self._generate_password_hash(password, b64_salt, Nexp, r, p, keylen)))
 
     def authenticate_by_username(self, username, password):
         user = self._model().select(lambda x: x.username == username).first() if username else None

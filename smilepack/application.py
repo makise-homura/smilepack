@@ -11,8 +11,8 @@ from flask_webpack import Webpack
 from flask_login import LoginManager
 import flask_babel
 
-from werkzeug.contrib import cache
-from werkzeug.contrib.fixers import ProxyFix
+import cachelib as cache
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from smilepack import models  # pylint: disable=unused-import
 from smilepack import database
@@ -34,15 +34,14 @@ def create_app():
     init_bl()
 
     # Localization
-    babel = flask_babel.Babel(app)
-
-    @babel.localeselector
     def get_locale():
         locales = app.config['LOCALES'].keys()
         locale = request.cookies.get('locale')
         if locale in locales:
             return locale
         return request.accept_languages.best_match(locales)
+
+    babel = flask_babel.Babel(app, locale_selector=get_locale)
 
     @app.before_request
     def before_request():
