@@ -52,7 +52,8 @@ lint:
 	pylint --rcfile=pylintrc smilepack
 
 test:
-	py.test
+	pip install -r requirements.testing.txt
+	SMILEPACK_SETTINGS=smilepack.settings.Test py.test
 
 test-all:
 	tox

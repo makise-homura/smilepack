@@ -34,7 +34,7 @@
 
 [tool.setuptools.dynamic]
     dependencies = { file = [ "requirements.production.txt" ] }
-    optional-dependencies = { extra = { file = [ "requirements.extra.txt" ] }, test = { file = [ "requirements.testing.txt" ] } }
+    optional-dependencies = { extra = { file = [ "requirements.extra.txt" ] }, tests = { file = [ "requirements.testing.txt" ] } }
 
 [tool.setuptools.packages]
-    find = {}
+    find = { exclude = [ "tests" ] }

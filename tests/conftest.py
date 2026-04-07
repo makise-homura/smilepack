@@ -15,6 +15,7 @@ flask_app = None
 def app():
     global flask_app
     flask_app = create_app()
+    flask_app.testing = True
     if not flask_app.config['TESTING']:
         raise RuntimeError('This is not testing configuration')
     return flask_app
