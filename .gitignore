@@ -24,6 +24,7 @@ sdist/
 *.egg-info/
 .installed.cfg
 *.egg
+package-lock.json
 
 # Sphinx documentation
 docs/_build/

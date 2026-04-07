@@ -1,0 +1,40 @@
+[build-system]
+    requires = [ "setuptools" ]
+    build-backend = "setuptools.build_meta"
+
+[project]
+    name = "smilepack"
+    version = "0.3.0"
+    description = "A website where you can create collections on smiles and use it on other sites"
+    readme = "README.md"
+    requires-python = ">=3.7"
+    license = { text = "MIT" }
+    authors = [ { name = "andreymal", email = "andriyano-31@mail.ru" } ]
+    urls = { BitBucket = "https://bitbucket.org/andreymal/smilepack" }
+    scripts = { smilepack = "smilepack.manage:run" }
+    classifiers = [
+        "Development Status :: 4 - Beta",
+        "Framework :: Flask",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Topic :: Internet :: WWW/HTTP :: WSGI",
+        "Topic :: Internet :: WWW/HTTP :: WSGI :: Application"
+    ]
+    dynamic = [ "dependencies", "optional-dependencies" ]
+
+[tool.setuptools.dynamic]
+    dependencies = { file = [ "requirements.production.txt" ] }
+    optional-dependencies = { extra = { file = [ "requirements.extra.txt" ] }, test = { file = [ "requirements.testing.txt" ] } }
+
+[tool.setuptools.packages]
+    find = {}

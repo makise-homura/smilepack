@@ -49,12 +49,10 @@ clean-translations:
 	rm -f smilepack/translations/*/LC_MESSAGES/*.mo
 
 lint:
-	python setup.py lint \
-	--lint-packages smilepack \
-	--lint-rcfile pylintrc
+	pylint --rcfile=pylintrc smilepack
 
 test:
-	python setup.py test
+	py.test
 
 test-all:
 	tox
@@ -68,32 +66,36 @@ docs:
 	@echo "Docs doesn't yet exists"
 
 release: clean
-	python setup.py sdist upload
+	python -m build --sdist
+	twine upload
 	npm run-script webpack:production
 	pybabel compile -d smilepack/translations
-	python setup.py bdist_wheel upload
+	python -m build --wheel
+	twine upload
 
 release-sign: clean
-	python setup.py sdist upload --sign
+	python -m build --sdist
+	twine upload --sign
 	npm run-script webpack:production
 	pybabel compile -d smilepack/translations
-	python setup.py bdist_wheel upload --sign
+	python -m build --wheel
+	twine upload --sign
 
 dist: clean
-	python setup.py sdist
+	python -m build --sdist
 	npm run-script webpack:production
 	pybabel compile -d smilepack/translations
-	python setup.py bdist_wheel
+	python -m build --wheel
 	ls -l dist
 
 install: clean
-	python setup.py install
+	pip install .
 
 develop:
 	npm install
 	npm run-script webpack:trunk
 	pip install -r requirements.development.txt
-	python setup.py develop
+	pip install -e .
 	pybabel compile -d smilepack/translations
 
 babel-extract:
