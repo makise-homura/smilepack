@@ -64,6 +64,11 @@ coverage:
 	py.test --cov=smilepack --cov-report=html tests
 	ls -lh htmlcov/index.html
 
+docker:
+	@[ `id -u` -ne 0 ] && echo 'Run `sudo make docker`, not just `make docker`.' 1>&2 && exit 1 || true
+	docker build -t smilepack .
+	@echo 'Now run `sudo docker run -p 5000:5000 -it smilepack` and enjoy!'
+
 docs:
 	@echo "Docs doesn't yet exists"
 

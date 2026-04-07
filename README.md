@@ -72,3 +72,25 @@ Utilites
 * `smilepack status` — partly verifies the operability of configuration and database;
 
 * `smilepack shell` — runs interactive console with application.
+
+
+Docker image
+------------
+
+You may build smilepack docker image from Git repository that conatains all things required to run it.
+
+To do it, download the specified `Dockerfile`, and build the image:
+
+    sudo docker build -t smilepack .
+
+You may set superuser login username and password this way:
+
+    docker build --build-arg superuser=user --build-arg supassword=user1234 -t smilepack .
+
+Default username:password are `root`:`root1234`.
+
+If you have this repository already cloned, you may just run `sudo make docker`.
+
+Once image is built, you may run the container like this:
+
+    sudo docker run -p 5000:5000 -it smilepack
