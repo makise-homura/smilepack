@@ -66,7 +66,7 @@ coverage:
 
 docker:
 	@[ `id -u` -ne 0 ] && echo 'Run `sudo make docker`, not just `make docker`.' 1>&2 && exit 1 || true
-	docker build -t smilepack .
+	docker build --build-arg source=. -t smilepack .
 	@echo 'Now run `sudo docker run -p 5000:5000 -it smilepack` and enjoy!'
 
 docs:

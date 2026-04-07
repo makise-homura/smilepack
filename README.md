@@ -77,20 +77,30 @@ Utilites
 Docker image
 ------------
 
-You may build smilepack docker image from Git repository that conatains all things required to run it.
+You may build smilepack docker image that contains all things required to run it.
 
-To do it, download the specified `Dockerfile`, and build the image:
+To do it, download the `Dockerfile` from smilepack repository, put it into the current directory, and build the image:
 
     sudo docker build -t smilepack .
 
-You may set superuser login username and password this way:
+You may set your own superuser login username and password this way:
 
-    docker build --build-arg superuser=user --build-arg supassword=user1234 -t smilepack .
+    sudo docker build --build-arg superuser=user --build-arg supassword=user1234 -t smilepack .
 
 Default username:password are `root`:`root1234`.
 
-If you have this repository already cloned, you may just run `sudo make docker`.
+By default, the image will be built from smilepack Git repository. To override this, specify other source like this:
+
+    sudo docker build --build-arg source=. -t smilepack .
+
+The command above will build the image from the current directory contents.
+
+You may achieve the same by just running `sudo make docker` after cloning the repository.
+Avoid having unneeded files/directories in the working copy (python env, node modules, etc.), because it all will go into the image,
+and it is not what you usually want (it even may interact with the build process and make it fail).
 
 Once image is built, you may run the container like this:
 
     sudo docker run -p 5000:5000 -it smilepack
+
+Note: to make webserver accessible from outside Docker container, it is bound to 0.0.0.0, not 127.0.0.1, and thus exposed to your LAN.
