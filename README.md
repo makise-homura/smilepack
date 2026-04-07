@@ -99,6 +99,14 @@ You may achieve the same by just running `sudo make docker` after cloning the re
 Avoid having unneeded files/directories in the working copy (python env, node modules, etc.), because it all will go into the image,
 and it is not what you usually want (it even may interact with the build process and make it fail).
 
+You may set the custom image name like this:
+
+    sudo make docker DOCKERIMAGE=smilepack-local
+
+If you use `docker build` instead of `make`, just specify the desired name after `-t`:
+
+    sudo docker build -t smilepack-git .
+
 Once image is built, you may run the container like this:
 
     sudo docker run -p 5000:5000 -it smilepack
